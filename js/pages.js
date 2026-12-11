@@ -39,7 +39,7 @@
     const bkWrap = document.getElementById('home-books');
     if (bkWrap) {
       bkWrap.innerHTML = D.books
-        .slice(0, 5)
+        .slice(0, 6)
         .map((b) => UI.buildBookCard(b, true))
         .join('');
     }
@@ -54,7 +54,7 @@
             <span class="course-icon-box" aria-hidden="true">${UI.ICONS.book}</span>
             <div style="flex:1;min-width:0;">
               <div style="font-family:var(--font-serif);font-size:1.18rem;font-weight:600;line-height:1.2;margin-bottom:0.2rem;">${UI.esc(c.title)}</div>
-              <div style="font-size:0.8rem;color:var(--color-text-muted);">${c.demo ? 'Sample Course – Awaiting Confirmation' : `${UI.esc(c.duration || c.subject)} · Verified YouTube Series`}</div>
+              <div style="font-size:0.8rem;color:var(--color-text-muted);">${UI.esc(c.duration || c.subject)} · ${UI.esc(c.subject)}</div>
             </div>
             ${UI.ICONS.arrow}
           </a>`
@@ -66,11 +66,9 @@
   function initAbout() {
     const bioEl = document.getElementById('about-bio');
     if (bioEl) {
-      bioEl.innerHTML =
-        D.profile.fullBiography
-          .map((p) => `<p style="font-size:0.98rem;color:var(--color-text);">${UI.esc(p)}</p>`)
-          .join('') +
-        `<div class="notice-box notice-box-info" style="margin-top:1.25rem;margin-bottom:0;"><strong>Academic Name Record Note:</strong> ${UI.esc(D.profile.identityVerificationNote)}</div>`;
+      bioEl.innerHTML = D.profile.fullBiography
+        .map((p) => `<p style="font-size:0.98rem;color:var(--color-text);">${UI.esc(p)}</p>`)
+        .join('');
     }
 
     const qualEl = document.getElementById('about-qualifications');
@@ -79,21 +77,12 @@
         .map(
           (q) => `
           <article class="editorial-card">
-            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.5rem;margin-bottom:0.5rem;">
+            <div style="margin-bottom:0.5rem;">
               <span class="badge badge-neutral">${UI.esc(q.year)}</span>
-              ${
-                q.verified
-                  ? `<span class="badge badge-verified">${UI.ICONS.check} Verified Institutional Record</span>`
-                  : `<span class="badge badge-demo">${UI.ICONS.alert} Awaiting Primary Confirmation</span>`
-              }
             </div>
             <h3 style="font-size:1.35rem;margin-bottom:0.25rem;">${UI.esc(q.degree)}</h3>
             <div style="font-size:0.9rem;font-weight:500;color:var(--color-accent);margin-bottom:0.6rem;">${UI.esc(q.institution)}</div>
-            <p style="font-size:0.92rem;margin-bottom:0.75rem;">${UI.esc(q.details)}</p>
-            ${q.note ? `<p style="font-size:0.82rem;color:var(--color-demo-text);margin-bottom:0.75rem;">${UI.esc(q.note)}</p>` : ''}
-            <a href="${UI.esc(q.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="section-header-link" style="font-size:0.84rem;">
-              View Reference Source ${UI.ICONS.ext}
-            </a>
+            <p style="font-size:0.92rem;margin-bottom:0;">${UI.esc(q.details)}</p>
           </article>`
         )
         .join('');
@@ -148,7 +137,7 @@
       const hasFilters = q !== '' || selectedCategory !== 'All' || sort !== 'default';
       clearBtn.classList.toggle('hidden', !hasFilters);
 
-      countLabel.textContent = `Showing ${list.length} of ${D.playlists.length} verified public playlists`;
+      countLabel.textContent = `Showing ${list.length} of ${D.playlists.length} lecture playlists`;
 
       if (list.length === 0) {
         gridWrap.className = '';
@@ -196,14 +185,13 @@
 
   function initBooks() {
     const chipsWrap = document.getElementById('book-section-chips');
-    const verifiedWrap = document.getElementById('verified-books-grid');
-    const demoWrap = document.getElementById('demo-books-grid');
-    if (!chipsWrap || !verifiedWrap || !demoWrap) return;
+    const booksWrap = document.getElementById('books-grid');
+    if (!chipsWrap || !booksWrap) return;
 
     let selected = 'All';
 
     function render() {
-      const allChip = `<button type="button" class="filter-chip${selected === 'All' ? ' active' : ''}" data-bsec="All">All Categories (${D.books.length})</button>`;
+      const allChip = `<button type="button" class="filter-chip${selected === 'All' ? ' active' : ''}" data-bsec="All">All Works (${D.books.length})</button>`;
       const secChips = D.bookSections
         .map((s) => {
           const cnt = D.books.filter((b) => b.bookCategory === s).length;
@@ -212,18 +200,8 @@
         .join('');
       chipsWrap.innerHTML = allChip + secChips;
 
-      const vItems = D.books.filter((b) => !b.demo && (selected === 'All' || b.bookCategory === selected));
-      const dItems = D.books.filter((b) => b.demo && (selected === 'All' || b.bookCategory === selected));
-
-      verifiedWrap.innerHTML =
-        vItems.length > 0
-          ? vItems.map((b) => UI.buildBookCard(b, false)).join('')
-          : `<div class="editorial-card" style="grid-column:1/-1;"><p style="margin:0;">No independently verified print entries are currently recorded in <strong>${UI.esc(selected)}</strong>. Edit <code>js/data.js</code> to add verified publications.</p></div>`;
-
-      demoWrap.innerHTML =
-        dItems.length > 0
-          ? dItems.map((b) => UI.buildBookCard(b, false)).join('')
-          : `<div class="editorial-card" style="grid-column:1/-1;"><p style="margin:0;">No demo entries in <strong>${UI.esc(selected)}</strong>.</p></div>`;
+      const items = D.books.filter((b) => selected === 'All' || b.bookCategory === selected);
+      booksWrap.innerHTML = items.map((b) => UI.buildBookCard(b, false)).join('');
     }
 
     chipsWrap.addEventListener('click', function (e) {
@@ -237,10 +215,8 @@
   }
 
   function initCourses() {
-    const vWrap = document.getElementById('verified-courses-grid');
-    const dWrap = document.getElementById('demo-courses-grid');
-    if (vWrap) vWrap.innerHTML = D.courses.filter((c) => !c.demo).map(UI.buildCourseCard).join('');
-    if (dWrap) dWrap.innerHTML = D.courses.filter((c) => c.demo).map(UI.buildCourseCard).join('');
+    const wrap = document.getElementById('courses-grid');
+    if (wrap) wrap.innerHTML = D.courses.map(UI.buildCourseCard).join('');
   }
 
   function initResearch() {
@@ -250,24 +226,23 @@
         .map(
           (pub) => `
           <article class="editorial-card">
-            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.5rem;margin-bottom:0.6rem;">
+            <div style="margin-bottom:0.6rem;">
               <span class="badge badge-neutral">${UI.esc(pub.type)} · ${UI.esc(pub.year)}</span>
-              <span class="badge badge-verified">${UI.ICONS.check} Verified Source</span>
             </div>
             <h2 style="font-size:1.55rem;margin-bottom:0.35rem;">${UI.esc(pub.title)}</h2>
             ${pub.arabicTitle ? `<div class="arabic-text" style="font-size:1.25rem;color:var(--color-accent);margin-bottom:0.6rem;">${UI.esc(pub.arabicTitle)}</div>` : ''}
             <p style="font-size:0.94rem;">${UI.esc(pub.description)}</p>
             <dl class="editorial-meta-list">
-              <div class="meta-pair"><dt>Venue / Institution</dt><dd>${UI.esc(pub.venue)}</dd></div>
+              <div class="meta-pair"><dt>Institution / Publisher</dt><dd>${UI.esc(pub.venue)}</dd></div>
               ${pub.supervisor ? `<div class="meta-pair"><dt>Doctoral Supervisor</dt><dd>${UI.esc(pub.supervisor)}</dd></div>` : ''}
-              ${pub.recordReference ? `<div class="meta-pair"><dt>Official Record Reference</dt><dd>${UI.esc(pub.recordReference)}</dd></div>` : ''}
-              <div class="meta-pair"><dt>Category</dt><dd>${UI.esc(pub.category)}</dd></div>
+              ${pub.recordReference ? `<div class="meta-pair"><dt>Academic Details</dt><dd>${UI.esc(pub.recordReference)}</dd></div>` : ''}
+              <div class="meta-pair"><dt>Field</dt><dd>${UI.esc(pub.category)}</dd></div>
             </dl>
-            <div style="margin-top:1.1rem;">
-              <a href="${UI.esc(pub.externalUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-                Verify Official Record ${UI.ICONS.ext}
-              </a>
-            </div>
+            ${
+              pub.externalUrl
+                ? `<div style="margin-top:1.1rem;"><a href="${UI.esc(pub.externalUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">View University Record ${UI.ICONS.ext}</a></div>`
+                : ''
+            }
           </article>`
         )
         .join('');
@@ -308,8 +283,6 @@
 
     const form = document.getElementById('contact-form');
     const feedback = document.getElementById('contact-feedback');
-    const configNote = document.getElementById('contact-config-note');
-    if (D.contactFormEndpoint && configNote) configNote.classList.add('hidden');
 
     if (form && feedback) {
       form.addEventListener('submit', async function (e) {

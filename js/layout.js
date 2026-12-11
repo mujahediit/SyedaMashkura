@@ -1,6 +1,6 @@
 /**
  * Shared Header, Footer, Mobile Menu, YouTube Embed Modal, and Reusable Cards.
- * Edit this ONE file to update the Header or Footer across all 8 HTML pages.
+ * Edit this file to update the Header or Footer across all pages.
  */
 (function () {
   const D = window.SITE_DATA;
@@ -23,13 +23,15 @@
     ext: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
     arrow: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
     list: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12H3"/><path d="M16 6H3"/><path d="M12 18H3"/><path d="m16 12 5 3-5 3v-6Z"/></svg>',
-    check: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
-    alert: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>',
     book: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
     grad: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>',
     feather: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" x2="2" y1="8" y2="22"/><line x1="17.5" x2="9" y1="15" y2="15"/></svg>',
     mail: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
     music: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+    instagram: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>',
+    whatsapp: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+    telegram: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>',
+    facebook: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>',
   };
 
   function renderHeader(activeKey) {
@@ -57,7 +59,7 @@
           <a href="index.html" class="brand-link">
             <img src="favicon.svg" alt="" aria-hidden="true" class="brand-emblem" width="40" height="40" />
             <span class="brand-text">
-              <span class="brand-name">${esc(D.profile.name)}</span>
+              <span class="brand-name">Dr. Syeda Mashkura</span>
               <span class="brand-subtitle">${esc(D.profile.honorificSubtitle)}</span>
             </span>
           </a>
@@ -65,12 +67,16 @@
           <nav class="desktop-nav" aria-label="Primary navigation">${desktopLinks}</nav>
 
           <div class="header-actions">
-            <span class="lang-pill" title="English default. Urdu and Arabic RTL layouts are ready once translations are scholarly verified.">
-              ${ICONS.globe} EN
-            </span>
-            <a href="${D.profile.youtubeChannelUrl}" target="_blank" rel="noopener noreferrer" class="yt-icon-link" aria-label="Official YouTube Channel (opens in new tab)" title="Official YouTube Channel">
+            <a href="${D.profile.youtubeChannelUrl}" target="_blank" rel="noopener noreferrer" class="yt-primary-link" aria-label="Official YouTube Channel (opens in new tab)" title="Official YouTube Channel">
               ${ICONS.yt}
+              <span>YouTube</span>
             </a>
+            <div class="header-socials" aria-label="Social channels">
+              <a href="https://www.instagram.com/drmashkurasyeda" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Instagram (opens in new tab)" title="Instagram">${ICONS.instagram}</a>
+              <a href="https://whatsapp.com/channel/0029VaQYNr7IiRomtcEIi33b" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="WhatsApp Channel (opens in new tab)" title="WhatsApp Channel">${ICONS.whatsapp}</a>
+              <a href="https://t.me/drsyedamashkura" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Telegram (opens in new tab)" title="Telegram">${ICONS.telegram}</a>
+              <a href="https://www.facebook.com/drsyedamashkura1992" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Facebook (opens in new tab)" title="Facebook">${ICONS.facebook}</a>
+            </div>
             <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
               ${ICONS.menu}
             </button>
@@ -79,6 +85,13 @@
 
         <nav id="mobile-nav-drawer" class="mobile-nav-drawer hidden" aria-label="Mobile navigation">
           <ul class="mobile-nav-list">${mobileLinks}</ul>
+          <div class="mobile-drawer-socials" aria-label="Social channels">
+            <a href="${D.profile.youtubeChannelUrl}" target="_blank" rel="noopener noreferrer" class="yt-primary-link">${ICONS.yt} <span>YouTube</span></a>
+            <a href="https://www.instagram.com/drmashkurasyeda" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Instagram" title="Instagram">${ICONS.instagram}</a>
+            <a href="https://whatsapp.com/channel/0029VaQYNr7IiRomtcEIi33b" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="WhatsApp Channel" title="WhatsApp Channel">${ICONS.whatsapp}</a>
+            <a href="https://t.me/drsyedamashkura" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Telegram" title="Telegram">${ICONS.telegram}</a>
+            <a href="https://www.facebook.com/drsyedamashkura1992" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Facebook" title="Facebook">${ICONS.facebook}</a>
+          </div>
         </nav>
       </header>
     `;
@@ -119,16 +132,19 @@
             </nav>
             <div>
               <div class="footer-socials">
-                <a href="${D.profile.youtubeChannelUrl}" target="_blank" rel="noopener noreferrer" class="footer-social-btn">${ICONS.yt} YouTube</a>
+                <a href="${D.profile.youtubeChannelUrl}" target="_blank" rel="noopener noreferrer" class="footer-social-btn footer-social-btn-primary">${ICONS.yt} YouTube</a>
                 <a href="${D.profile.youtubeMusicUrl}" target="_blank" rel="noopener noreferrer" class="footer-social-btn">${ICONS.music} YouTube Music</a>
+                <a href="https://www.instagram.com/drmashkurasyeda" target="_blank" rel="noopener noreferrer" class="footer-social-btn">${ICONS.instagram} Instagram</a>
+                <a href="https://whatsapp.com/channel/0029VaQYNr7IiRomtcEIi33b" target="_blank" rel="noopener noreferrer" class="footer-social-btn">${ICONS.whatsapp} WhatsApp</a>
+                <a href="https://t.me/drsyedamashkura" target="_blank" rel="noopener noreferrer" class="footer-social-btn">${ICONS.telegram} Telegram</a>
+                <a href="https://www.facebook.com/drsyedamashkura1992" target="_blank" rel="noopener noreferrer" class="footer-social-btn">${ICONS.facebook} Facebook</a>
                 <a href="contact.html" class="footer-social-btn">${ICONS.mail} Contact</a>
-                <a href="https://t.me/drsyedamashkura" target="_blank" rel="noopener noreferrer" class="footer-social-btn">Telegram ${ICONS.ext}</a>
               </div>
             </div>
           </div>
           <div class="footer-bottom">
             <span>&copy; ${year} ${esc(D.profile.name)}. All rights reserved.</span>
-            <span>Built with verified academic &amp; YouTube records · <a href="research.html">View Sources</a></span>
+            <span>${esc(D.profile.location)}</span>
           </div>
         </div>
       </footer>
@@ -140,8 +156,8 @@
     closeMediaModal();
     const isFileProtocol = window.location.protocol === 'file:';
     const note = isFileProtocol
-      ? 'Opened via local file — if YouTube restricts embedded playback, click "Open on YouTube".'
-      : opts.subtitle || 'Official YouTube embed · No autoplay enabled';
+      ? 'If YouTube restricts embedded playback from a local file, click "Open on YouTube".'
+      : opts.subtitle || 'Official YouTube Channel';
 
     const backdrop = document.createElement('div');
     backdrop.id = 'yt-modal-backdrop';
@@ -230,50 +246,42 @@
   }
 
   function buildBookCard(book, compact) {
-    const badge = book.demo
-      ? `<span class="badge badge-demo">${ICONS.alert} DEMO CONTENT</span>`
-      : `<span class="badge badge-verified">${ICONS.check} Verified Record</span>`;
+    const coverHtml = book.image
+      ? `<div class="book-cover-photo">
+           <img src="${esc(book.image)}" alt="Book cover: ${esc(book.title)}" loading="lazy" decoding="async" />
+         </div>`
+      : `<div class="book-cover book-cover-${esc(book.coverTheme || 'forest')}" aria-hidden="true">
+           <div class="book-cover-frame">
+             <span class="book-cover-ornament">${esc(book.bookCategory)}</span>
+             <div class="book-cover-title${book.scriptDirection === 'rtl' ? ' rtl-script' : ''}">${esc(book.originalTitle)}</div>
+             ${book.englishTitle ? `<div class="book-cover-sub">${esc(book.englishTitle)}</div>` : ''}
+           </div>
+         </div>`;
 
     const detailsHtml = compact
       ? ''
       : `
         <p class="book-desc">${esc(book.description)}</p>
-        <div style="font-size:0.78rem;color:var(--color-text-muted);margin-bottom:0.6rem;">
+        <div style="font-size:0.78rem;color:var(--color-text-muted);margin-top:auto;">
           <div><strong>Author:</strong> ${esc(book.author)}</div>
           ${book.translator ? `<div><strong>Translator:</strong> ${esc(book.translator)}</div>` : ''}
-          ${book.publicationDetails ? `<div><strong>Details:</strong> ${esc(book.publicationDetails)}</div>` : ''}
+          ${book.publicationDetails ? `<div><strong>Publisher / Details:</strong> ${esc(book.publicationDetails)}</div>` : ''}
         </div>
       `;
 
-    const linkHtml = book.externalUrl
-      ? `<a href="${esc(book.externalUrl)}" target="_blank" rel="noopener noreferrer" class="section-header-link" style="font-size:0.82rem;margin-top:auto;">View Source Record ${ICONS.ext}</a>`
-      : '';
-
     return `
       <article class="book-card">
-        <div class="book-cover book-cover-${esc(book.coverTheme)}" aria-hidden="true">
-          <div class="book-cover-frame">
-            <span class="book-cover-ornament">${book.demo ? 'Demo Entry' : esc(book.bookCategory)}</span>
-            <div class="book-cover-title${book.scriptDirection === 'rtl' ? ' rtl-script' : ''}">${esc(book.originalTitle)}</div>
-            ${book.englishTitle ? `<div class="book-cover-sub">${esc(book.englishTitle)}</div>` : ''}
-          </div>
-        </div>
+        ${coverHtml}
         <div class="book-info">
-          <div style="margin-bottom:0.45rem;">${badge}</div>
           <h3 class="book-title">${esc(book.title)}</h3>
           <div class="book-meta">${esc(book.bookCategory)} · ${esc(book.language)}</div>
           ${detailsHtml}
-          ${linkHtml}
         </div>
       </article>
     `;
   }
 
   function buildCourseCard(course) {
-    const badge = course.demo
-      ? `<span class="badge badge-demo">${ICONS.alert} Sample Course – Details Awaiting Confirmation</span>`
-      : `<span class="badge badge-verified">${ICONS.check} Verified Public Series</span>`;
-
     const outcomes = course.learningOutcomes.map((o) => `<li>${esc(o)}</li>`).join('');
     const topics = course.topicsCovered.map((t) => `<span class="badge badge-neutral">${esc(t)}</span>`).join('');
     const watchBtn = course.externalUrl
@@ -285,13 +293,12 @@
       <article class="course-card">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
           <span class="badge badge-neutral">${esc(course.subject)}</span>
-          ${badge}
+          ${course.duration ? `<span class="badge badge-verified">${esc(course.duration)}</span>` : ''}
         </div>
         <h3 style="font-size:1.35rem;">${esc(course.title)}</h3>
         <p style="font-size:0.88rem;margin-bottom:0.25rem;">${esc(course.description)}</p>
         <div style="font-size:0.82rem;color:var(--color-text-muted);">
           <div><strong>Language:</strong> ${esc(course.language)} · <strong>Format:</strong> ${esc(course.format)}</div>
-          ${course.duration ? `<div><strong>Scope:</strong> ${esc(course.duration)}</div>` : ''}
         </div>
         <div>
           <div style="font-size:0.78rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--color-accent);margin-bottom:0.2rem;">Learning Outcomes</div>
@@ -308,7 +315,6 @@
     `;
   }
 
-  /* Delegate play clicks globally */
   document.addEventListener('click', function (e) {
     const plTrigger = e.target.closest('[data-play-playlist]');
     if (plTrigger) {
@@ -335,7 +341,7 @@
           embedUrl: sh.embedUrl,
           externalUrl: sh.externalUrl,
           isShort: true,
-          subtitle: `${sh.category} · Official YouTube Short`,
+          subtitle: `${sh.category} · YouTube Short`,
         });
       }
     }
