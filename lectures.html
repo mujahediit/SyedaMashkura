@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lectures &amp; Playlists | Dr. Syeda Mashkura Hasaniya</title>
+    <meta name="description" content="Browse all 13 official public YouTube playlists by Dr. Syeda Mashkura Hasaniya covering Tafseer, Tajweed, Aqaid, Hadith, and Tasawwuf." />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-page="lectures">
+    <div id="site-header-slot"></div>
+
+    <main id="main-content">
+      <section class="page-banner">
+        <div class="container">
+          <span class="page-eyebrow">Official YouTube Archive</span>
+          <h1>Lectures &amp; Playlists</h1>
+          <p>
+            All 13 discoverable public playlists from Dr. Syeda Mashkura Hasaniya's official YouTube channel. Video players load on demand when you select a playlist.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.25rem;">
+            <a href="https://www.youtube.com/@drsyedamashkurahasaniya/playlists" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              View All Playlists on YouTube &#8599;
+            </a>
+            <a href="https://music.youtube.com/@drsyedamashkurahasaniya" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+              Listen on YouTube Music
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="filter-bar" role="region" aria-label="Filter and search playlists">
+            <div class="filter-top-row">
+              <div class="search-input-wrap">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <label for="playlist-search" class="sr-only">Search playlists by title</label>
+                <input id="playlist-search" type="search" class="input-field" placeholder="Search playlists by title or topic..." />
+              </div>
+
+              <label for="playlist-sort" class="sr-only">Sort playlists</label>
+              <select id="playlist-sort" class="select-field">
+                <option value="default">Sort: Featured Order</option>
+                <option value="alpha-asc">Sort: Title (A – Z)</option>
+                <option value="alpha-desc">Sort: Title (Z – A)</option>
+                <option value="videos-desc">Sort: Most Videos</option>
+              </select>
+
+              <button type="button" id="clear-filters-btn" class="btn btn-outline btn-sm hidden">
+                Clear Filters
+              </button>
+            </div>
+
+            <div class="chip-row" id="category-chips" role="group" aria-label="Filter by topic"></div>
+          </div>
+
+          <div id="playlist-results-count" style="font-size:0.86rem;color:var(--color-text-muted);margin-bottom:1.25rem;" aria-live="polite"></div>
+          <div id="lectures-grid" class="grid-playlists"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-slot"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/pages.js"></script>
+  </body>
+</html>

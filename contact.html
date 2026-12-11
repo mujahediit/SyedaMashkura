@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact &amp; Enquiries | Dr. Syeda Mashkura Hasaniya</title>
+    <meta name="description" content="Submit a general enquiry, speaking invitation, academic collaboration request, or course enquiry, or connect via verified official channels." />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-page="contact">
+    <div id="site-header-slot"></div>
+
+    <main id="main-content">
+      <section class="page-banner">
+        <div class="container">
+          <span class="page-eyebrow">Correspondence</span>
+          <h1>Contact &amp; Enquiries</h1>
+          <p>Reach out regarding general enquiries, speaking invitations, academic collaboration, or educational programmes.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container contact-grid">
+          <div class="editorial-card">
+            <h2 style="font-size:1.65rem;margin-bottom:0.5rem;">Send an Enquiry</h2>
+            <p style="font-size:0.88rem;margin-bottom:1.25rem;">
+              No personal email address or phone number is published publicly. Please use this form or connect through the verified official channels listed alongside.
+            </p>
+
+            <div id="contact-config-note" class="notice-box notice-box-info" style="font-size:0.82rem;">
+              <strong>Form Delivery Configuration Required:</strong> This static site form is ready to connect to Formspree, Web3Forms, or Netlify Forms. Set <code>contactFormEndpoint</code> in <code>js/data.js</code> to enable live email delivery (see <code>README.md</code>).
+            </div>
+
+            <div id="contact-feedback" class="notice-box hidden" style="background:var(--color-verified-bg);border-color:#cfe0d5;border-inline-start-color:var(--color-accent);">
+              <strong style="color:var(--color-verified-text);display:block;margin-bottom:0.4rem;">Enquiry Recorded</strong>
+              <p style="margin-bottom:0.75rem;font-size:0.88rem;">
+                Thank you for your message. Once <code>contactFormEndpoint</code> is configured in <code>js/data.js</code>, submissions will be emailed automatically.
+              </p>
+              <button type="button" id="contact-reset-btn" class="btn btn-outline btn-sm">Send Another Message</button>
+            </div>
+
+            <form id="contact-form">
+              <div class="form-group">
+                <label for="enquiry-type" class="form-label">Enquiry Category</label>
+                <select id="enquiry-type" class="input-field">
+                  <option value="general">General Enquiry</option>
+                  <option value="speaking">Speaking Invitation</option>
+                  <option value="academic">Academic Collaboration</option>
+                  <option value="course">Course Enquiry</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="contact-name" class="form-label">Your Name</label>
+                <input id="contact-name" type="text" required class="input-field" placeholder="Full name" />
+              </div>
+              <div class="form-group">
+                <label for="contact-email" class="form-label">Email Address</label>
+                <input id="contact-email" type="email" required class="input-field" placeholder="you@example.com" />
+              </div>
+              <div class="form-group">
+                <label for="contact-subject" class="form-label">Subject</label>
+                <input id="contact-subject" type="text" required class="input-field" placeholder="Brief subject line" />
+              </div>
+              <div class="form-group">
+                <label for="contact-message" class="form-label">Message</label>
+                <textarea id="contact-message" rows="5" required class="textarea-field" placeholder="Share details of your enquiry, event, or collaboration..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Submit Enquiry</button>
+            </form>
+          </div>
+
+          <aside class="editorial-card" style="align-self:start;">
+            <h2 style="font-size:1.5rem;margin-bottom:0.5rem;">Official Public Channels</h2>
+            <p style="font-size:0.88rem;margin-bottom:1.25rem;">
+              Verified links published directly on Dr. Syeda Mashkura Hasaniya's official YouTube channel:
+            </p>
+            <div id="contact-social-links" style="display:flex;flex-direction:column;gap:0.65rem;"></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-slot"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/pages.js"></script>
+  </body>
+</html>
