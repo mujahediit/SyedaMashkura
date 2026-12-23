@@ -1,0 +1,359 @@
+# =============================================================================
+# Sveltia CMS (Decap-compatible) Configuration
+# Dr. Syeda Mashkura Hasaniya — Academic & Islamic Learning Website
+#
+# SETUP: Replace "YOUR_GITHUB_USERNAME/YOUR_REPO_NAME" with your GitHub repo
+#        and set "base_url" to your live Cloudflare Pages / custom domain URL.
+# =============================================================================
+
+backend:
+  name: github
+  repo: YOUR_GITHUB_USERNAME/YOUR_REPO_NAME
+  branch: main
+  # Same-origin Cloudflare Pages Functions OAuth proxy (functions/api/auth.js)
+  base_url: https://YOUR_SITE_DOMAIN
+  auth_endpoint: api/auth
+
+site_url: https://YOUR_SITE_DOMAIN
+display_url: https://YOUR_SITE_DOMAIN
+logo_url: /favicon.svg
+
+# Automatic client-side WebP optimization & resizing on upload (Sveltia CMS)
+media_folder: images/uploads
+public_folder: /images/uploads
+media_libraries:
+  default:
+    config:
+      max_file_size: 5242880 # 5 MB max raw upload before optimization
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 1600
+          height: 1600
+
+collections:
+  # ---------------------------------------------------------------------------
+  # 1. About & Profile (Single File Collection)
+  # ---------------------------------------------------------------------------
+  - name: about
+    label: "About & Profile"
+    icon: person
+    files:
+      - name: profile
+        label: "Academic Profile & Biography"
+        file: content/about.json
+        format: json
+        fields:
+          - { label: "Full Name", name: name, widget: string }
+          - { label: "Honorific Subtitle", name: honorificSubtitle, widget: string }
+          - { label: "Location", name: location, widget: string }
+          - { label: "Hero Eyebrow", name: heroEyebrow, widget: string }
+          - { label: "Hero Heading", name: heroHeading, widget: string }
+          - { label: "Hero Subtitle", name: heroSubtitle, widget: text }
+          - { label: "Hero Image", name: heroImage, widget: image }
+          - { label: "Hero Image Alt Text", name: heroImageAlt, widget: string }
+          - { label: "Hero Image Caption", name: heroImageCaption, widget: string, required: false }
+          - { label: "Profile Photograph (Optional)", name: profilePhoto, widget: image, required: false }
+          - { label: "Profile Photo Alt Text", name: profilePhotoAlt, widget: string, required: false }
+          - { label: "Short Biography (Homepage)", name: shortBio, widget: text }
+          - label: "Full Biography Paragraphs (About Page)"
+            name: fullBiography
+            widget: list
+            field: { label: "Paragraph", name: paragraph, widget: text }
+          - label: "Academic Highlights Strip"
+            name: academicHighlights
+            widget: list
+            fields:
+              - { label: "Label", name: label, widget: string }
+              - { label: "Detail", name: detail, widget: string }
+              - label: "Icon"
+                name: icon
+                widget: select
+                options: ["grad", "book", "feather"]
+                default: "book"
+          - label: "Academic Qualifications"
+            name: qualifications
+            widget: list
+            fields:
+              - { label: "Degree / Role", name: degree, widget: string }
+              - { label: "Institution", name: institution, widget: string }
+              - { label: "Year / Department", name: year, widget: string }
+              - { label: "Details", name: details, widget: text }
+          - label: "Research & Teaching Interests"
+            name: researchInterests
+            widget: list
+            field: { label: "Interest", name: interest, widget: string }
+          - { label: "Public Lectures Section Heading", name: publicLecturesHeading, widget: string, required: false }
+          - { label: "Public Lectures Section Text", name: publicLecturesBody, widget: text, required: false }
+          - { label: "YouTube Channel URL", name: youtubeChannelUrl, widget: string }
+          - { label: "YouTube Playlists URL", name: youtubePlaylistsUrl, widget: string }
+          - { label: "YouTube Shorts URL", name: youtubeShortsUrl, widget: string }
+          - { label: "YouTube Music URL", name: youtubeMusicUrl, widget: string, required: false }
+          - label: "Official Social Links"
+            name: socialLinks
+            widget: list
+            fields:
+              - { label: "Platform Label", name: label, widget: string }
+              - { label: "Handle / Display Text", name: handle, widget: string }
+              - { label: "URL", name: url, widget: string }
+
+  # ---------------------------------------------------------------------------
+  # 2. Lectures — YouTube Playlists & Videos
+  # ---------------------------------------------------------------------------
+  - name: playlists
+    label: "Lectures (Playlists & Videos)"
+    label_singular: "Lecture / Playlist"
+    folder: content/playlists
+    extension: json
+    format: json
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} ({{category}}) — {{#if draft}}[DRAFT]{{else}}Published{{/if}}"
+    sortable_fields: ["order", "title", "category", "videoCount"]
+    fields:
+      - { label: "Save as Draft (hide from live site)", name: draft, widget: boolean, default: false }
+      - { label: "Display Order", name: order, widget: number, value_type: int, default: 50, required: false }
+      - { label: "Title", name: title, widget: string }
+      - label: "Topic Category"
+        name: category
+        widget: select
+        options:
+          - "Tafsir and Understanding the Quran"
+          - "Quranic Studies"
+          - "Hadith and Sunnah"
+          - "Islamic Studies"
+          - "Islamic Spirituality"
+          - "Special Lectures"
+      - { label: "YouTube Playlist or Video URL", name: youtubeUrl, widget: string, hint: "Paste the full YouTube playlist or video URL. Embed & ID are extracted automatically." }
+      - { label: "Description", name: description, widget: text }
+      - { label: "Video Count", name: videoCount, widget: number, value_type: int, default: 1, required: false }
+      - { label: "Count Label (e.g. 18 episodes)", name: countLabel, widget: string, required: false }
+      - { label: "Feature on Homepage", name: featured, widget: boolean, default: false }
+      - { label: "Thumbnail Image (Optional)", name: image, widget: image, required: false, hint: "Leave empty to use default YouTube thumbnail for single videos, or paste/upload a thumbnail." }
+
+  # ---------------------------------------------------------------------------
+  # 3. Short Reflections — YouTube Shorts
+  # ---------------------------------------------------------------------------
+  - name: shorts
+    label: "Short Reflections (Shorts)"
+    label_singular: "YouTube Short"
+    folder: content/shorts
+    extension: json
+    format: json
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} — {{#if draft}}[DRAFT]{{else}}Published{{/if}}"
+    sortable_fields: ["order", "title", "category"]
+    fields:
+      - { label: "Save as Draft (hide from live site)", name: draft, widget: boolean, default: false }
+      - { label: "Display Order", name: order, widget: number, value_type: int, default: 50, required: false }
+      - { label: "Title", name: title, widget: string }
+      - label: "Category"
+        name: category
+        widget: select
+        options:
+          - "Islamic Spirituality"
+          - "Islamic Studies"
+          - "Hadith and Sunnah"
+          - "Quranic Studies"
+          - "Tafsir and Understanding the Quran"
+          - "Special Lectures"
+      - { label: "YouTube Shorts URL", name: youtubeUrl, widget: string, hint: "e.g. https://www.youtube.com/shorts/VIDEO_ID" }
+      - { label: "Thumbnail Image (Optional)", name: image, widget: image, required: false, hint: "Leave blank to auto-fetch YouTube thumbnail." }
+
+  # ---------------------------------------------------------------------------
+  # 4. Courses
+  # ---------------------------------------------------------------------------
+  - name: courses
+    label: "Courses"
+    label_singular: "Course"
+    folder: content/courses
+    extension: json
+    format: json
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} ({{subject}}) — {{#if draft}}[DRAFT]{{else}}Published{{/if}}"
+    sortable_fields: ["order", "title", "subject"]
+    fields:
+      - { label: "Save as Draft (hide from live site)", name: draft, widget: boolean, default: false }
+      - { label: "Display Order", name: order, widget: number, value_type: int, default: 50, required: false }
+      - { label: "Course Title", name: title, widget: string }
+      - { label: "Subject Area", name: subject, widget: string }
+      - { label: "Description", name: description, widget: text }
+      - { label: "Course Thumbnail (Optional)", name: thumbnail, widget: image, required: false }
+      - { label: "Duration / Level (e.g. 18 episodes)", name: duration, widget: string, required: false }
+      - { label: "Language", name: language, widget: string, default: "Urdu / Arabic" }
+      - { label: "Format", name: format, widget: string, default: "Online Video Lessons (YouTube)" }
+      - { label: "YouTube Playlist URL (Optional)", name: youtubeUrl, widget: string, required: false }
+      - label: "Learning Outcomes"
+        name: learningOutcomes
+        widget: list
+        required: false
+        field: { label: "Outcome", name: outcome, widget: string }
+      - label: "Topics Covered"
+        name: topicsCovered
+        widget: list
+        required: false
+        field: { label: "Topic", name: topic, widget: string }
+      - label: "Lessons / Syllabus (Optional)"
+        name: lessons
+        widget: list
+        required: false
+        fields:
+          - { label: "Lesson Title", name: title, widget: string }
+          - { label: "Video / Resource URL (Optional)", name: url, widget: string, required: false }
+
+  # ---------------------------------------------------------------------------
+  # 5. Articles (Markdown with SEO static page generation)
+  # ---------------------------------------------------------------------------
+  - name: articles
+    label: "Articles"
+    label_singular: "Article"
+    folder: content/articles
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} ({{date}}) — {{#if draft}}[DRAFT]{{else}}Published{{/if}}"
+    sortable_fields: ["date", "title"]
+    fields:
+      - { label: "Save as Draft (hide from live site)", name: draft, widget: boolean, default: false }
+      - { label: "Article Title", name: title, widget: string }
+      - { label: "Author", name: author, widget: string, default: "Dr. Syeda Mashkura Hasaniya" }
+      - { label: "Publication Date", name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: "Featured Image (Optional)", name: featuredImage, widget: image, required: false }
+      - label: "Categories"
+        name: categories
+        widget: list
+        default: ["Academic Essays"]
+        field: { label: "Category", name: category, widget: string }
+      - { label: "Short Summary / Excerpt", name: excerpt, widget: text, required: false }
+      - { label: "External Link (Optional)", name: externalUrl, widget: string, required: false }
+      - { label: "Article Content", name: body, widget: markdown }
+
+  # ---------------------------------------------------------------------------
+  # 6. Books & Publications
+  # ---------------------------------------------------------------------------
+  - name: books
+    label: "Books & Publications"
+    label_singular: "Book"
+    folder: content/books
+    extension: json
+    format: json
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} ({{bookCategory}}) — {{#if draft}}[DRAFT]{{else}}Published{{/if}}"
+    sortable_fields: ["order", "title", "bookCategory"]
+    fields:
+      - { label: "Save as Draft (hide from live site)", name: draft, widget: boolean, default: false }
+      - { label: "Display Order", name: order, widget: number, value_type: int, default: 50, required: false }
+      - { label: "Display Title", name: title, widget: string }
+      - { label: "Original Title (Arabic / Urdu)", name: originalTitle, widget: string, required: false }
+      - { label: "English Title / Subtitle", name: englishTitle, widget: string, required: false }
+      - { label: "Author", name: author, widget: string }
+      - { label: "Translator / Editor (Optional)", name: translator, widget: string, required: false }
+      - label: "Category"
+        name: bookCategory
+        widget: select
+        options:
+          - "Books Translated"
+          - "Academic Publications"
+          - "Research Papers"
+      - { label: "Language", name: language, widget: string, default: "Urdu (from Arabic)" }
+      - { label: "Publisher / Publication Details", name: publicationDetails, widget: string, required: false }
+      - { label: "Description", name: description, widget: text }
+      - { label: "Cover Image", name: image, widget: image, required: false }
+      - { label: "Purchase / Order URL (Optional)", name: purchaseUrl, widget: string, required: false }
+      - label: "Fallback Cover Theme (if no cover image)"
+        name: coverTheme
+        widget: select
+        options: ["forest", "ivory", "navy"]
+        default: "forest"
+        required: false
+      - label: "Fallback Cover Script Direction"
+        name: scriptDirection
+        widget: select
+        options: ["ltr", "rtl"]
+        default: "ltr"
+        required: false
+
+  # ---------------------------------------------------------------------------
+  # 7. Research & Academic Records
+  # ---------------------------------------------------------------------------
+  - name: research
+    label: "Research & Academic Records"
+    label_singular: "Research Record"
+    folder: content/research
+    extension: json
+    format: json
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} ({{year}}) — {{#if draft}}[DRAFT]{{else}}Published{{/if}}"
+    sortable_fields: ["order", "year", "title"]
+    fields:
+      - { label: "Save as Draft (hide from live site)", name: draft, widget: boolean, default: false }
+      - { label: "Display Order", name: order, widget: number, value_type: int, default: 50, required: false }
+      - { label: "Title", name: title, widget: string }
+      - { label: "Arabic / Urdu Title (Optional)", name: arabicTitle, widget: string, required: false }
+      - { label: "Year", name: year, widget: string }
+      - { label: "Type (e.g. Doctoral Dissertation, Academic Article)", name: type, widget: string }
+      - { label: "Field / Category", name: category, widget: string }
+      - { label: "Institution / Publisher", name: venue, widget: string }
+      - { label: "Supervisor (Optional)", name: supervisor, widget: string, required: false }
+      - { label: "Academic Details / Reference (Optional)", name: recordReference, widget: string, required: false }
+      - { label: "Description", name: description, widget: text }
+      - { label: "External University / Record URL (Optional)", name: externalUrl, widget: string, required: false }
+
+  # ---------------------------------------------------------------------------
+  # 8. Gallery (Displayed on About page when items exist)
+  # ---------------------------------------------------------------------------
+  - name: gallery
+    label: "Gallery"
+    label_singular: "Photograph"
+    folder: content/gallery
+    extension: json
+    format: json
+    create: true
+    slug: "{{slug}}"
+    summary: "{{caption}} ({{category}}) — {{#if draft}}[DRAFT]{{else}}Published{{/if}}"
+    sortable_fields: ["order", "date", "category"]
+    fields:
+      - { label: "Save as Draft (hide from live site)", name: draft, widget: boolean, default: false }
+      - { label: "Display Order", name: order, widget: number, value_type: int, default: 50, required: false }
+      - { label: "Photograph", name: image, widget: image }
+      - { label: "Title / Short Label", name: title, widget: string, required: false }
+      - { label: "Caption", name: caption, widget: text }
+      - label: "Category"
+        name: category
+        widget: select
+        options:
+          - "Academic Events"
+          - "Lectures & Seminars"
+          - "Publications & Books"
+          - "University & Research"
+        default: "Academic Events"
+      - { label: "Date (Optional)", name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
+
+  # ---------------------------------------------------------------------------
+  # 9. Site & Contact Settings
+  # ---------------------------------------------------------------------------
+  - name: settings
+    label: "Site & Contact Settings"
+    icon: settings
+    files:
+      - name: general
+        label: "Contact Form & Domain Settings"
+        file: content/settings.json
+        format: json
+        fields:
+          - { label: "Public Site URL (for Sitemap, e.g. https://drsyedamashkura.com)", name: siteUrl, widget: string, required: false }
+          - label: "Contact Form Service"
+            name: contactFormProvider
+            widget: select
+            options:
+              - { label: "Web3Forms (Recommended)", value: "web3forms" }
+              - { label: "Formspree / Custom JSON Endpoint", value: "formspree" }
+            default: "web3forms"
+          - { label: "Web3Forms Access Key (Public form key)", name: web3formsAccessKey, widget: string, required: false, hint: "Get a free access key at https://web3forms.com — emails are delivered to your designated address." }
+          - { label: "Formspree / Custom Endpoint URL (if using Formspree)", name: contactFormEndpoint, widget: string, required: false, hint: "e.g. https://formspree.io/f/xxxxxxxx" }
