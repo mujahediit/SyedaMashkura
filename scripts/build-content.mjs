@@ -702,8 +702,27 @@ ${coreUrls.map((u) => `  <url><loc>${escHtml(baseUrl + u.path)}</loc><priority>$
 `;
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemapXml, 'utf8');
 
+  // Assemble clean public static bundle in dist/ for Cloudflare Workers Assets
+  const distDir = path.join(ROOT, 'dist');
+  fs.rmSync(distDir, { recursive: true, force: true });
+  fs.mkdirSync(distDir, { recursive: true });
+
+  const publicFiles = fs
+    .readdirSync(ROOT)
+    .filter((f) => f.endsWith('.html') || f === 'favicon.svg' || f === 'robots.txt' || f === 'sitemap.xml');
+  for (const f of publicFiles) {
+    fs.copyFileSync(path.join(ROOT, f), path.join(distDir, f));
+  }
+
+  for (const dir of ['admin', 'articles', 'css', 'images', 'js']) {
+    const src = path.join(ROOT, dir);
+    if (fs.existsSync(src)) {
+      fs.cpSync(src, path.join(distDir, dir), { recursive: true });
+    }
+  }
+
   console.log(
-    `Built js/data.js, ${articles.length} article page(s), and sitemap.xml ` +
+    `Built js/data.js, ${articles.length} article page(s), sitemap.xml, and dist/ ` +
       `(${playlists.length} playlists, ${shorts.length} shorts, ${books.length} books, ${courses.length} courses, ${publications.length} research, ${gallery.length} gallery).`
   );
 }
