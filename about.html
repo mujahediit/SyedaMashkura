@@ -27,6 +27,7 @@
         <div class="container-narrow">
           <div class="editorial-card" style="margin-bottom:2rem;">
             <h2 style="font-size:1.75rem;margin-bottom:1rem;">Biography</h2>
+            <div id="about-profile-photo-wrap" class="about-profile-photo-wrap hidden"></div>
             <div id="about-bio"></div>
           </div>
 
@@ -41,14 +42,25 @@
           </div>
 
           <div class="editorial-card">
-            <h2 style="font-size:1.75rem;margin-bottom:0.85rem;">Public Lectures &amp; Digital Scholarship</h2>
-            <p>
+            <h2 id="about-public-heading" style="font-size:1.75rem;margin-bottom:0.85rem;">Public Lectures &amp; Digital Scholarship</h2>
+            <p id="about-public-body">
               Dr. Syeda Mashkura Hasaniya maintains an active public educational archive on YouTube and YouTube Music, presenting structured lecture series on Quranic Tafseer, Tajweed, Ilm-ul-Aqaid, Hadith (including <em>Arba'een e Abul Mahasin Qawuqji</em>), and guided readings of classical spiritual works.
             </p>
             <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1rem;">
               <a href="lectures.html" class="btn btn-primary btn-sm">Explore All Lecture Playlists</a>
               <a href="research.html" class="btn btn-outline btn-sm">View Doctoral Research</a>
             </div>
+          </div>
+
+          <div id="about-gallery-section" class="hidden" style="margin-top:2.5rem;">
+            <div class="section-header" style="margin-bottom:1.25rem;">
+              <div class="section-header-title-wrap">
+                <h2 style="font-size:1.75rem;">Academic Gallery</h2>
+                <span class="section-header-rule" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div id="about-gallery-chips" class="chip-row" style="margin-bottom:1.25rem;" role="group" aria-label="Filter gallery by category"></div>
+            <div id="about-gallery-grid" class="gallery-grid"></div>
           </div>
         </div>
       </section>

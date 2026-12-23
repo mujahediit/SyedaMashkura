@@ -6,6 +6,27 @@
   const UI = window.SITE_UI;
 
   function initHome() {
+    const P = D.profile || {};
+    const heroEyebrow = document.getElementById('home-hero-eyebrow');
+    if (heroEyebrow && P.heroEyebrow) heroEyebrow.textContent = P.heroEyebrow;
+    const heroHeading = document.getElementById('home-hero-heading');
+    if (heroHeading && P.heroHeading) heroHeading.textContent = P.heroHeading;
+    const heroSubtitle = document.getElementById('home-hero-subtitle');
+    if (heroSubtitle && P.heroSubtitle) heroSubtitle.textContent = P.heroSubtitle;
+    const heroImg = document.getElementById('home-hero-image');
+    if (heroImg && P.heroImage) {
+      heroImg.src = UI.resolvePath(P.heroImage);
+      if (P.heroImageAlt) heroImg.alt = P.heroImageAlt;
+    }
+    const heroCaption = document.getElementById('home-hero-caption');
+    if (heroCaption && P.heroImageCaption) heroCaption.textContent = P.heroImageCaption;
+    const shortBio = document.getElementById('home-short-bio');
+    if (shortBio && P.shortBio) shortBio.textContent = P.shortBio;
+    const plLink = document.getElementById('home-playlists-link');
+    if (plLink && D.playlists.length) {
+      plLink.innerHTML = `Browse All ${D.playlists.length} Playlists &rarr;`;
+    }
+
     const hlWrap = document.getElementById('home-highlights');
     if (hlWrap) {
       hlWrap.innerHTML = D.profile.academicHighlights
@@ -64,16 +85,23 @@
   }
 
   function initAbout() {
+    const P = D.profile || {};
+    const photoWrap = document.getElementById('about-profile-photo-wrap');
+    if (photoWrap && P.profilePhoto) {
+      photoWrap.innerHTML = `<img src="${UI.esc(UI.resolvePath(P.profilePhoto))}" alt="${UI.esc(P.profilePhotoAlt || P.name)}" class="about-profile-photo" loading="lazy" decoding="async" />`;
+      photoWrap.classList.remove('hidden');
+    }
+
     const bioEl = document.getElementById('about-bio');
     if (bioEl) {
-      bioEl.innerHTML = D.profile.fullBiography
+      bioEl.innerHTML = P.fullBiography
         .map((p) => `<p style="font-size:0.98rem;color:var(--color-text);">${UI.esc(p)}</p>`)
         .join('');
     }
 
     const qualEl = document.getElementById('about-qualifications');
     if (qualEl) {
-      qualEl.innerHTML = D.profile.qualifications
+      qualEl.innerHTML = P.qualifications
         .map(
           (q) => `
           <article class="editorial-card">
@@ -90,7 +118,76 @@
 
     const intEl = document.getElementById('about-interests');
     if (intEl) {
-      intEl.innerHTML = D.profile.researchInterests.map((i) => `<li>${UI.esc(i)}</li>`).join('');
+      intEl.innerHTML = P.researchInterests.map((i) => `<li>${UI.esc(i)}</li>`).join('');
+    }
+
+    const pubHead = document.getElementById('about-public-heading');
+    if (pubHead && P.publicLecturesHeading) pubHead.textContent = P.publicLecturesHeading;
+    const pubBody = document.getElementById('about-public-body');
+    if (pubBody && P.publicLecturesBody) pubBody.textContent = P.publicLecturesBody;
+
+    // Render Gallery section on About page automatically when CMS gallery items exist
+    const galleryItems = Array.isArray(D.gallery) ? D.gallery : [];
+    const galSection = document.getElementById('about-gallery-section');
+    const galChips = document.getElementById('about-gallery-chips');
+    const galGrid = document.getElementById('about-gallery-grid');
+    if (galSection && galChips && galGrid && galleryItems.length > 0) {
+      galSection.classList.remove('hidden');
+      const cats = Array.from(new Set(galleryItems.map((g) => g.category).filter(Boolean)));
+      let selectedCat = 'All';
+
+      function renderGallery() {
+        const allBtn = `<button type="button" class="filter-chip${selectedCat === 'All' ? ' active' : ''}" data-gcat="All">All (${galleryItems.length})</button>`;
+        const catBtns = cats
+          .map((c) => {
+            const cnt = galleryItems.filter((g) => g.category === c).length;
+            return `<button type="button" class="filter-chip${selectedCat === c ? ' active' : ''}" data-gcat="${UI.esc(c)}">${UI.esc(c)} (${cnt})</button>`;
+          })
+          .join('');
+        galChips.innerHTML = cats.length > 1 ? allBtn + catBtns : '';
+
+        const filtered = galleryItems.filter((g) => selectedCat === 'All' || g.category === selectedCat);
+        galGrid.innerHTML = filtered
+          .map(
+            (g) => `
+            <figure class="gallery-card" data-gallery-id="${UI.esc(g.id)}" tabindex="0" role="button" aria-label="View photograph: ${UI.esc(g.caption || g.title)}">
+              <div class="gallery-thumb-wrap">
+                <img src="${UI.esc(UI.resolvePath(g.image))}" alt="${UI.esc(g.caption || g.title)}" loading="lazy" decoding="async" />
+              </div>
+              <figcaption class="gallery-caption">
+                ${g.category ? `<span class="badge badge-neutral" style="margin-bottom:0.35rem;">${UI.esc(g.category)}</span>` : ''}
+                <div>${UI.esc(g.caption || g.title)}</div>
+              </figcaption>
+            </figure>`
+          )
+          .join('');
+      }
+
+      galChips.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-gcat]');
+        if (!btn) return;
+        selectedCat = btn.getAttribute('data-gcat');
+        renderGallery();
+      });
+
+      function openGalleryItem(target) {
+        const card = target.closest('[data-gallery-id]');
+        if (!card) return;
+        const item = galleryItems.find((g) => g.id === card.getAttribute('data-gallery-id'));
+        if (item) UI.openImageLightbox(item);
+      }
+
+      galGrid.addEventListener('click', function (e) {
+        openGalleryItem(e.target);
+      });
+      galGrid.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openGalleryItem(e.target);
+        }
+      });
+
+      renderGallery();
     }
   }
 
@@ -254,6 +351,89 @@
     }
   }
 
+  function initArticles() {
+    const searchInput = document.getElementById('article-search');
+    const clearBtn = document.getElementById('article-clear-btn');
+    const chipsWrap = document.getElementById('article-category-chips');
+    const countLabel = document.getElementById('article-results-count');
+    const gridWrap = document.getElementById('articles-grid');
+    if (!gridWrap) return;
+
+    const allArticles = Array.isArray(D.articles) ? D.articles : [];
+    const categories = Array.isArray(D.articleCategories) ? D.articleCategories : [];
+    let selectedCat = 'All';
+
+    function renderChips() {
+      const allChip = `<button type="button" class="filter-chip${selectedCat === 'All' ? ' active' : ''}" data-acat="All">All Articles (${allArticles.length})</button>`;
+      const catChips = categories
+        .map((cat) => {
+          const cnt = allArticles.filter((a) => (a.categories || []).includes(cat)).length;
+          return `<button type="button" class="filter-chip${selectedCat === cat ? ' active' : ''}" data-acat="${UI.esc(cat)}">${UI.esc(cat)} (${cnt})</button>`;
+        })
+        .join('');
+      chipsWrap.innerHTML = allChip + catChips;
+    }
+
+    function renderList() {
+      const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+      const list = allArticles.filter((art) => {
+        const matchCat = selectedCat === 'All' || (art.categories || []).includes(selectedCat);
+        const matchQ =
+          !q ||
+          art.title.toLowerCase().includes(q) ||
+          (art.excerpt || '').toLowerCase().includes(q) ||
+          (art.categories || []).some((c) => c.toLowerCase().includes(q));
+        return matchCat && matchQ;
+      });
+
+      const hasFilters = q !== '' || selectedCat !== 'All';
+      if (clearBtn) clearBtn.classList.toggle('hidden', !hasFilters);
+      if (countLabel) {
+        countLabel.textContent =
+          allArticles.length === 0
+            ? 'No published articles yet.'
+            : `Showing ${list.length} of ${allArticles.length} article${allArticles.length === 1 ? '' : 's'}`;
+      }
+
+      if (list.length === 0) {
+        gridWrap.className = '';
+        gridWrap.innerHTML = `
+          <div class="editorial-card" style="text-align:center;padding:2.5rem;">
+            <h2 style="font-size:1.45rem;margin-bottom:0.5rem;">${allArticles.length === 0 ? 'Articles Coming Soon' : 'No matching articles found'}</h2>
+            <p>${allArticles.length === 0 ? 'New scholarly essays and articles published via the CMS will appear here automatically.' : 'Try clearing your search term or selecting a different category.'}</p>
+            ${hasFilters ? '<button type="button" id="article-empty-clear" class="btn btn-outline btn-sm">Show All Articles</button>' : ''}
+          </div>`;
+        const emptyBtn = document.getElementById('article-empty-clear');
+        if (emptyBtn) emptyBtn.addEventListener('click', resetAll);
+      } else {
+        gridWrap.className = 'grid-articles';
+        gridWrap.innerHTML = list.map(UI.buildArticleCard).join('');
+      }
+    }
+
+    function resetAll() {
+      if (searchInput) searchInput.value = '';
+      selectedCat = 'All';
+      renderChips();
+      renderList();
+    }
+
+    if (chipsWrap) {
+      chipsWrap.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-acat]');
+        if (!btn) return;
+        selectedCat = btn.getAttribute('data-acat');
+        renderChips();
+        renderList();
+      });
+    }
+    if (searchInput) searchInput.addEventListener('input', renderList);
+    if (clearBtn) clearBtn.addEventListener('click', resetAll);
+
+    renderChips();
+    renderList();
+  }
+
   function initContact() {
     const socialWrap = document.getElementById('contact-social-links');
     if (socialWrap) {
@@ -283,34 +463,130 @@
 
     const form = document.getElementById('contact-form');
     const feedback = document.getElementById('contact-feedback');
+    const errorBox = document.getElementById('contact-error');
+    const errorText = document.getElementById('contact-error-text');
+    const submitBtn = document.getElementById('contact-submit-btn');
+
+    function showError(msg) {
+      if (errorText) errorText.textContent = msg;
+      if (errorBox) errorBox.classList.remove('hidden');
+    }
+
+    function hideError() {
+      if (errorBox) errorBox.classList.add('hidden');
+    }
 
     if (form && feedback) {
       form.addEventListener('submit', async function (e) {
         e.preventDefault();
-        const payload = {
-          enquiryType: topicSelect ? topicSelect.value : 'general',
-          name: document.getElementById('contact-name').value,
-          email: document.getElementById('contact-email').value,
-          subject: subjectInput.value,
-          message: document.getElementById('contact-message').value,
-        };
-        if (D.contactFormEndpoint) {
-          try {
-            await fetch(D.contactFormEndpoint, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-              body: JSON.stringify(payload),
-            });
-          } catch (_) {}
+        hideError();
+
+        // Honeypot spam trap: silently succeed for bots without sending
+        const botField = document.getElementById('contact-botcheck');
+        if (botField && botField.value.trim() !== '') {
+          form.classList.add('hidden');
+          feedback.classList.remove('hidden');
+          return;
         }
-        form.classList.add('hidden');
-        feedback.classList.remove('hidden');
+
+        const enquiryType = topicSelect ? topicSelect.value : 'general';
+        const name = (document.getElementById('contact-name').value || '').trim();
+        const email = (document.getElementById('contact-email').value || '').trim();
+        const subject = (subjectInput.value || '').trim();
+        const message = (document.getElementById('contact-message').value || '').trim();
+
+        if (!name || name.length < 2) {
+          showError('Please enter your full name.');
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showError('Please enter a valid email address.');
+          return;
+        }
+        if (!subject || subject.length < 3) {
+          showError('Please provide a brief subject line.');
+          return;
+        }
+        if (!message || message.length < 10) {
+          showError('Please enter your message (at least 10 characters).');
+          return;
+        }
+
+        const cfg = D.contactSettings || {};
+        const provider = cfg.provider || 'web3forms';
+        const accessKey = (cfg.web3formsAccessKey || '').trim();
+        const customEndpoint = (cfg.endpoint || D.contactFormEndpoint || '').trim();
+
+        let targetUrl = '';
+        let requestBody = {};
+
+        if (provider === 'web3forms' && accessKey) {
+          targetUrl = 'https://api.web3forms.com/submit';
+          requestBody = {
+            access_key: accessKey,
+            subject: `[${enquiryType.toUpperCase()}] ${subject}`,
+            from_name: name,
+            name,
+            email,
+            enquiry_category: enquiryType,
+            message,
+            botcheck: '',
+          };
+        } else if (customEndpoint) {
+          targetUrl = customEndpoint;
+          requestBody = {
+            enquiryType,
+            name,
+            email,
+            subject,
+            message,
+          };
+        } else {
+          showError(
+            'The contact form is not yet connected to an email delivery key. Please configure your Web3Forms access key (or Formspree endpoint) in /admin/ → Site & Contact Settings, or reach out via the official channels listed on this page.'
+          );
+          return;
+        }
+
+        const origLabel = submitBtn ? submitBtn.textContent : 'Submit Enquiry';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending Enquiry…';
+        }
+
+        try {
+          const res = await fetch(targetUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(requestBody),
+          });
+          const data = await res.json().catch(() => ({}));
+
+          if (!res.ok || data.success === false) {
+            throw new Error(data.message || 'The form service returned an error. Please try again.');
+          }
+
+          form.classList.add('hidden');
+          feedback.classList.remove('hidden');
+        } catch (err) {
+          showError(
+            err && err.message
+              ? err.message
+              : 'Could not send your enquiry right now. Please check your connection and try again.'
+          );
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = origLabel;
+          }
+        }
       });
 
       const resetBtn = document.getElementById('contact-reset-btn');
       if (resetBtn) {
         resetBtn.addEventListener('click', function () {
           form.reset();
+          hideError();
           form.classList.remove('hidden');
           feedback.classList.add('hidden');
         });
@@ -329,6 +605,7 @@
     if (pageKey === 'shorts') initShorts();
     if (pageKey === 'books') initBooks();
     if (pageKey === 'courses') initCourses();
+    if (pageKey === 'articles') initArticles();
     if (pageKey === 'research') initResearch();
     if (pageKey === 'contact') initContact();
   });

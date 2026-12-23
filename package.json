@@ -1,0 +1,10 @@
+{
+  "name": "dr-syeda-mashkura-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Academic & Islamic learning website for Dr. Syeda Mashkura Hasaniya with Sveltia CMS",
+  "scripts": {
+    "build": "node scripts/build-content.mjs",
+    "sync:youtube": "node scripts/sync-youtube.mjs"
+  }
+}

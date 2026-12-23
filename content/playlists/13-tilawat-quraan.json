@@ -1,0 +1,13 @@
+{
+  "id": "pl-tilawat-quraan",
+  "order": 13,
+  "draft": false,
+  "title": "تلاوتTilawat e Quraan",
+  "description": "Quranic recitation (Tilawat-e-Quran) recordings from the official channel.",
+  "category": "Quranic Studies",
+  "videoCount": 3,
+  "countLabel": "3 videos",
+  "featured": false,
+  "youtubeUrl": "https://www.youtube.com/playlist?list=PLnNLPjz_DxEXbuzFFx5OKXDLBTRJLvG9a",
+  "image": "https://i.ytimg.com/vi/30NnCkyWuiY/hqdefault.jpg"
+}

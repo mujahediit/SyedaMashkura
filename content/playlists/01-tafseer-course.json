@@ -1,0 +1,13 @@
+{
+  "id": "pl-tafseer-course",
+  "order": 1,
+  "draft": false,
+  "title": "TAFSEER UL QUR'AN COURSE",
+  "description": "Structured Quranic exegesis course series exploring selected Surahs with word-by-word explanation, context, and practical reflection.",
+  "category": "Tafsir and Understanding the Quran",
+  "videoCount": 18,
+  "countLabel": "18 episodes",
+  "featured": true,
+  "youtubeUrl": "https://www.youtube.com/playlist?list=PLnNLPjz_DxEWSSW6FQKdls72pbJrmt7aG",
+  "image": "https://i.ytimg.com/vi/BjDStYtq0UM/hqdefault.jpg"
+}

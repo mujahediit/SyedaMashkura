@@ -31,15 +31,25 @@
               Please use the form below for speaking invitations, academic correspondence, or course enquiries, or connect via the official channels listed alongside.
             </p>
 
-            <div id="contact-feedback" class="notice-box hidden" style="background:var(--color-verified-bg);border-color:#cfe0d5;border-inline-start-color:var(--color-accent);">
+            <div id="contact-feedback" class="notice-box hidden" role="status" aria-live="polite" style="background:var(--color-verified-bg);border-color:#cfe0d5;border-inline-start-color:var(--color-accent);">
               <strong style="color:var(--color-verified-text);display:block;margin-bottom:0.4rem;">Thank You for Your Message</strong>
               <p style="margin-bottom:0.75rem;font-size:0.88rem;">
-                Your enquiry has been received. You may also follow announcements and updates through the official channels on this page.
+                Your enquiry has been sent successfully. You may also follow announcements and updates through the official channels on this page.
               </p>
               <button type="button" id="contact-reset-btn" class="btn btn-outline btn-sm">Send Another Message</button>
             </div>
 
-            <form id="contact-form">
+            <div id="contact-error" class="notice-box notice-box-error hidden" role="alert" aria-live="assertive">
+              <strong style="display:block;margin-bottom:0.25rem;">Unable to Send Enquiry</strong>
+              <p id="contact-error-text" style="margin-bottom:0;font-size:0.88rem;"></p>
+            </div>
+
+            <form id="contact-form" novalidate>
+              <!-- Honeypot anti-spam field (hidden from human visitors) -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="contact-botcheck">Leave this field empty</label>
+                <input id="contact-botcheck" name="botcheck" type="text" tabindex="-1" autocomplete="off" />
+              </div>
               <div class="form-group">
                 <label for="enquiry-type" class="form-label">Enquiry Category</label>
                 <select id="enquiry-type" class="input-field">
@@ -65,7 +75,7 @@
                 <label for="contact-message" class="form-label">Message</label>
                 <textarea id="contact-message" rows="5" required class="textarea-field" placeholder="Share details of your enquiry, event, or collaboration..."></textarea>
               </div>
-              <button type="submit" class="btn btn-primary">Submit Enquiry</button>
+              <button type="submit" id="contact-submit-btn" class="btn btn-primary">Submit Enquiry</button>
             </form>
           </div>
 

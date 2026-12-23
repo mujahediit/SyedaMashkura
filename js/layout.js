@@ -4,6 +4,13 @@
  */
 (function () {
   const D = window.SITE_DATA;
+  const ROOT = window.SITE_ROOT || (document.body && document.body.getAttribute('data-root')) || '';
+
+  function resolvePath(p) {
+    if (!p) return '';
+    if (/^(https?:|mailto:|tel:|#|\/)/i.test(p)) return p;
+    return ROOT + p;
+  }
 
   function esc(str) {
     return String(str || '')
@@ -41,14 +48,14 @@
     const desktopLinks = D.navigation
       .map(
         (n) =>
-          `<a href="${n.href}" class="nav-link${n.key === activeKey ? ' active' : ''}">${esc(n.label)}</a>`
+          `<a href="${resolvePath(n.href)}" class="nav-link${n.key === activeKey ? ' active' : ''}">${esc(n.label)}</a>`
       )
       .join('');
 
     const mobileLinks = D.navigation
       .map(
         (n) =>
-          `<li><a href="${n.href}" class="mobile-nav-link${n.key === activeKey ? ' active' : ''}">${esc(n.label)}</a></li>`
+          `<li><a href="${resolvePath(n.href)}" class="mobile-nav-link${n.key === activeKey ? ' active' : ''}">${esc(n.label)}</a></li>`
       )
       .join('');
 
@@ -56,8 +63,8 @@
       <header class="site-header">
         <a href="#main-content" class="skip-link">Skip to main content</a>
         <div class="container header-inner">
-          <a href="index.html" class="brand-link">
-            <img src="favicon.svg" alt="" aria-hidden="true" class="brand-emblem" width="40" height="40" />
+          <a href="${resolvePath('index.html')}" class="brand-link">
+            <img src="${resolvePath('favicon.svg')}" alt="" aria-hidden="true" class="brand-emblem" width="40" height="40" />
             <span class="brand-text">
               <span class="brand-name">Dr. Syeda Mashkura</span>
               <span class="brand-subtitle">${esc(D.profile.honorificSubtitle)}</span>
@@ -69,7 +76,6 @@
           <div class="header-actions">
             <a href="${D.profile.youtubeChannelUrl}" target="_blank" rel="noopener noreferrer" class="yt-primary-link" aria-label="Official YouTube Channel (opens in new tab)" title="Official YouTube Channel">
               ${ICONS.yt}
-              <span>YouTube</span>
             </a>
             <div class="header-socials" aria-label="Social channels">
               <a href="https://www.instagram.com/drmashkurasyeda" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Instagram (opens in new tab)" title="Instagram">${ICONS.instagram}</a>
@@ -86,7 +92,7 @@
         <nav id="mobile-nav-drawer" class="mobile-nav-drawer hidden" aria-label="Mobile navigation">
           <ul class="mobile-nav-list">${mobileLinks}</ul>
           <div class="mobile-drawer-socials" aria-label="Social channels">
-            <a href="${D.profile.youtubeChannelUrl}" target="_blank" rel="noopener noreferrer" class="yt-primary-link">${ICONS.yt} <span>YouTube</span></a>
+            <a href="${D.profile.youtubeChannelUrl}" target="_blank" rel="noopener noreferrer" class="yt-primary-link" aria-label="Official YouTube Channel" title="Official YouTube Channel">${ICONS.yt}</a>
             <a href="https://www.instagram.com/drmashkurasyeda" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Instagram" title="Instagram">${ICONS.instagram}</a>
             <a href="https://whatsapp.com/channel/0029VaQYNr7IiRomtcEIi33b" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="WhatsApp Channel" title="WhatsApp Channel">${ICONS.whatsapp}</a>
             <a href="https://t.me/drsyedamashkura" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Telegram" title="Telegram">${ICONS.telegram}</a>
@@ -113,7 +119,7 @@
     if (!slot) return;
     const year = new Date().getFullYear();
     const navLinks = D.navigation
-      .map((n) => `<a href="${n.href}">${esc(n.label)}</a>`)
+      .map((n) => `<a href="${resolvePath(n.href)}">${esc(n.label)}</a>`)
       .join('');
 
     slot.innerHTML = `
@@ -138,7 +144,7 @@
                 <a href="https://whatsapp.com/channel/0029VaQYNr7IiRomtcEIi33b" target="_blank" rel="noopener noreferrer" class="footer-social-btn">${ICONS.whatsapp} WhatsApp</a>
                 <a href="https://t.me/drsyedamashkura" target="_blank" rel="noopener noreferrer" class="footer-social-btn">${ICONS.telegram} Telegram</a>
                 <a href="https://www.facebook.com/drsyedamashkura1992" target="_blank" rel="noopener noreferrer" class="footer-social-btn">${ICONS.facebook} Facebook</a>
-                <a href="contact.html" class="footer-social-btn">${ICONS.mail} Contact</a>
+                <a href="${resolvePath('contact.html')}" class="footer-social-btn">${ICONS.mail} Contact</a>
               </div>
             </div>
           </div>
@@ -267,6 +273,11 @@
           ${book.translator ? `<div><strong>Translator:</strong> ${esc(book.translator)}</div>` : ''}
           ${book.publicationDetails ? `<div><strong>Publisher / Details:</strong> ${esc(book.publicationDetails)}</div>` : ''}
         </div>
+        ${
+          book.purchaseUrl
+            ? `<div style="margin-top:0.85rem;"><a href="${esc(book.purchaseUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Order / View Book ${ICONS.ext}</a></div>`
+            : ''
+        }
       `;
 
     return `
@@ -282,8 +293,23 @@
   }
 
   function buildCourseCard(course) {
-    const outcomes = course.learningOutcomes.map((o) => `<li>${esc(o)}</li>`).join('');
-    const topics = course.topicsCovered.map((t) => `<span class="badge badge-neutral">${esc(t)}</span>`).join('');
+    const outcomes = (course.learningOutcomes || []).map((o) => `<li>${esc(o)}</li>`).join('');
+    const topics = (course.topicsCovered || []).map((t) => `<span class="badge badge-neutral">${esc(t)}</span>`).join('');
+    const lessons = Array.isArray(course.lessons) && course.lessons.length > 0
+      ? `<div>
+           <div style="font-size:0.78rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--color-accent);margin-bottom:0.2rem;">Lessons (${course.lessons.length})</div>
+           <ul class="course-list">${course.lessons
+             .map((l) =>
+               l.url
+                 ? `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)} ${ICONS.ext}</a></li>`
+                 : `<li>${esc(l.title)}</li>`
+             )
+             .join('')}</ul>
+         </div>`
+      : '';
+    const thumbHtml = course.thumbnail
+      ? `<div class="course-thumb-wrap"><img src="${esc(resolvePath(course.thumbnail))}" alt="${esc(course.title)}" loading="lazy" decoding="async" /></div>`
+      : '';
     const watchBtn = course.externalUrl
       ? `<a href="${esc(course.externalUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Watch Course on YouTube ${ICONS.ext}</a>`
       : '';
@@ -291,6 +317,7 @@
 
     return `
       <article class="course-card">
+        ${thumbHtml}
         <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
           <span class="badge badge-neutral">${esc(course.subject)}</span>
           ${course.duration ? `<span class="badge badge-verified">${esc(course.duration)}</span>` : ''}
@@ -300,19 +327,91 @@
         <div style="font-size:0.82rem;color:var(--color-text-muted);">
           <div><strong>Language:</strong> ${esc(course.language)} · <strong>Format:</strong> ${esc(course.format)}</div>
         </div>
-        <div>
-          <div style="font-size:0.78rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--color-accent);margin-bottom:0.2rem;">Learning Outcomes</div>
-          <ul class="course-list">${outcomes}</ul>
-        </div>
-        <div class="chip-row" style="margin-top:0.25rem;">${topics}</div>
+        ${
+          outcomes
+            ? `<div>
+                 <div style="font-size:0.78rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--color-accent);margin-bottom:0.2rem;">Learning Outcomes</div>
+                 <ul class="course-list">${outcomes}</ul>
+               </div>`
+            : ''
+        }
+        ${lessons}
+        ${topics ? `<div class="chip-row" style="margin-top:0.25rem;">${topics}</div>` : ''}
         <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:auto;padding-top:0.85rem;border-top:1px solid var(--color-border);">
           ${watchBtn}
-          <a href="contact.html?topic=course&subject=${encodeURIComponent(course.title)}" class="${enquiryClass}">
+          <a href="${resolvePath('contact.html')}?topic=course&subject=${encodeURIComponent(course.title)}" class="${enquiryClass}">
             ${ICONS.mail} Course Enquiry
           </a>
         </div>
       </article>
     `;
+  }
+
+  function buildArticleCard(art) {
+    const cats = (art.categories || [])
+      .map((c) => `<span class="badge badge-neutral">${esc(c)}</span>`)
+      .join('');
+    const imgHtml = art.featuredImage
+      ? `<a href="${esc(resolvePath(art.url))}" class="article-thumb-link">
+           <img src="${esc(resolvePath(art.featuredImage))}" alt="${esc(art.title)}" loading="lazy" decoding="async" />
+         </a>`
+      : '';
+    return `
+      <article class="editorial-card article-card">
+        ${imgHtml}
+        <div class="article-card-body">
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.55rem;">${cats}</div>
+          <h3 class="article-card-title">
+            <a href="${esc(resolvePath(art.url))}">${esc(art.title)}</a>
+          </h3>
+          <div class="article-card-meta">
+            <span>${esc(art.author)}</span>
+            ${art.dateFormatted ? `<span>&middot;</span><time datetime="${esc(art.date)}">${esc(art.dateFormatted)}</time>` : ''}
+          </div>
+          <p class="article-card-excerpt">${esc(art.excerpt)}</p>
+          <div style="margin-top:auto;padding-top:0.75rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+            <a href="${esc(resolvePath(art.url))}" class="btn btn-outline btn-sm">Read Article ${ICONS.arrow}</a>
+            ${
+              art.externalUrl
+                ? `<a href="${esc(art.externalUrl)}" target="_blank" rel="noopener noreferrer" class="section-header-link" style="font-size:0.8rem;">Official Record ${ICONS.ext}</a>`
+                : ''
+            }
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function openImageLightbox(opts) {
+    closeMediaModal();
+    const backdrop = document.createElement('div');
+    backdrop.id = 'yt-modal-backdrop';
+    backdrop.className = 'modal-backdrop';
+    backdrop.setAttribute('role', 'dialog');
+    backdrop.setAttribute('aria-modal', 'true');
+    backdrop.setAttribute('aria-labelledby', 'yt-modal-title');
+
+    backdrop.innerHTML = `
+      <div class="modal-panel">
+        <div class="modal-header">
+          <h2 id="yt-modal-title" class="modal-title">${esc(opts.title || opts.category || 'Photograph')}</h2>
+          <button type="button" id="yt-modal-close" class="modal-close" aria-label="Close photograph">${ICONS.close}</button>
+        </div>
+        <div style="background:#141a17;display:flex;align-items:center;justify-content:center;max-height:72vh;overflow:hidden;">
+          <img src="${esc(resolvePath(opts.image))}" alt="${esc(opts.caption || opts.title)}" style="max-width:100%;max-height:72vh;object-fit:contain;" />
+        </div>
+        <div class="modal-footer">
+          <span style="color: var(--color-text);">${esc(opts.caption || '')}</span>
+          ${opts.category ? `<span class="badge badge-neutral">${esc(opts.category)}</span>` : ''}
+        </div>
+      </div>
+    `;
+
+    backdrop.addEventListener('click', function (e) {
+      if (e.target === backdrop) closeMediaModal();
+    });
+    document.body.appendChild(backdrop);
+    document.getElementById('yt-modal-close').addEventListener('click', closeMediaModal);
   }
 
   document.addEventListener('click', function (e) {
@@ -349,6 +448,7 @@
 
   window.SITE_UI = {
     esc,
+    resolvePath,
     ICONS,
     renderHeader,
     renderFooter,
@@ -356,5 +456,7 @@
     buildShortCard,
     buildBookCard,
     buildCourseCard,
+    buildArticleCard,
+    openImageLightbox,
   };
 })();

@@ -1,0 +1,18 @@
+{
+  "id": "book-istilahat-sufiyah",
+  "order": 1,
+  "draft": false,
+  "title": "اصطلاحاتِ صوفیہ — Istilahat-e-Sufiyah",
+  "originalTitle": "اصطلاحاتِ صوفیہ",
+  "englishTitle": "Terminology of the Sufis",
+  "author": "Imam Abu al-Qasim 'Abd al-Karim al-Qushayri (376–465 AH)",
+  "translator": "Dr. Syeda Mashkura Hasaniya (Research, Takhrij & Urdu Translation)",
+  "language": "Urdu (from Arabic)",
+  "bookCategory": "Books Translated",
+  "publicationDetails": "Dar Khazain-ul-Irfan, Hyderabad Deccan",
+  "description": "First Urdu translation with research and referencing of Imam al-Qushayri's foundational work \"'Ibarat al-Sufiyyah wa Ma'aniha\", presenting a comprehensive guide to classical Sufi terminology.",
+  "image": "images/books/book-1-istilahat-sufiyah.jpg",
+  "coverTheme": "forest",
+  "scriptDirection": "ltr",
+  "purchaseUrl": ""
+}

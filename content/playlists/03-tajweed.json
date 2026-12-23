@@ -1,0 +1,13 @@
+{
+  "id": "pl-tajweed",
+  "order": 3,
+  "draft": false,
+  "title": "Tajweed",
+  "description": "Extensive 50-part series on the rules of Quranic recitation (Tajweed), articulation points (Makharij), and accurate Arabic pronunciation.",
+  "category": "Quranic Studies",
+  "videoCount": 50,
+  "countLabel": "50 videos",
+  "featured": true,
+  "youtubeUrl": "https://www.youtube.com/playlist?list=PLnNLPjz_DxEXwVgYebR98XTXTwjfjNtS_",
+  "image": "https://i.ytimg.com/vi/-3vNDZOF3Cg/hqdefault.jpg"
+}

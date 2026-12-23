@@ -1,0 +1,24 @@
+{
+  "id": "course-aqaid",
+  "order": 2,
+  "draft": false,
+  "title": "ILM UL AQAID COURSE | Level 1",
+  "subject": "Islamic Theology & Creed (Aqaid)",
+  "description": "Comprehensive foundational course exploring the core beliefs, principles, and classical theological texts of the Ahl-e-Sunnat wal-Jamaat.",
+  "thumbnail": "",
+  "duration": "30 episodes",
+  "language": "Urdu",
+  "format": "Online Video & Podcast Series (YouTube)",
+  "learningOutcomes": [
+    "Establish clarity on core principles of Sunni Islamic creed.",
+    "Engage with classical theological terminology and foundational texts.",
+    "Recognize the historical and scholarly continuity of Ahl-e-Sunnat thought."
+  ],
+  "topicsCovered": [
+    "Foundations of Iman",
+    "Attributes of Allah",
+    "Prophethood & Classical Creed"
+  ],
+  "lessons": [],
+  "youtubeUrl": "https://www.youtube.com/playlist?list=PLnNLPjz_DxEVPkbnlbNBtJDTm4vNsbvQ6"
+}

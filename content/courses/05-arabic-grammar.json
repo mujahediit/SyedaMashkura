@@ -1,0 +1,25 @@
+{
+  "id": "course-arabic-grammar",
+  "order": 5,
+  "draft": false,
+  "title": "Arabic Grammar – Nahw and Sarf",
+  "subject": "Arabic Linguistics",
+  "description": "Systematic study of Arabic syntax (Nahw) and morphology (Sarf) tailored for students seeking direct access to the Quran, Hadith, and classical Arabic literature.",
+  "thumbnail": "",
+  "duration": "Intermediate Level",
+  "language": "Urdu / Arabic",
+  "format": "Structured Study Programme (Enquire for Schedule)",
+  "learningOutcomes": [
+    "Analyse classical Arabic sentence structures and grammatical case endings (I'rab).",
+    "Master root derivation, verb scales (Abwab), and morphological patterns.",
+    "Read unvocalised classical Arabic passages with grammatical precision."
+  ],
+  "topicsCovered": [
+    "Parts of Speech",
+    "I'rab & Syntactic Analysis",
+    "Verb Conjugation & Root Patterns",
+    "Applied Textual Reading"
+  ],
+  "lessons": [],
+  "youtubeUrl": ""
+}
