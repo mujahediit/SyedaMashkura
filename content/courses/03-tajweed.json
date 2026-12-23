@@ -1,0 +1,25 @@
+{
+  "id": "course-tajweed",
+  "order": 3,
+  "draft": false,
+  "title": "Tajweed — Quranic Recitation Series",
+  "subject": "Quranic Studies & Phonetics",
+  "description": "A 50-lesson instructional series on the rules of Tajweed and accurate Arabic articulation for reciting the Holy Quran.",
+  "thumbnail": "",
+  "duration": "50 lessons",
+  "language": "Urdu / Arabic",
+  "format": "Online Video Lessons (YouTube)",
+  "learningOutcomes": [
+    "Master articulation points (Makharij) and characteristics of Arabic letters.",
+    "Apply core Tajweed rules accurately during daily Quranic recitation.",
+    "Identify and correct common pronunciation errors."
+  ],
+  "topicsCovered": [
+    "Makharij al-Huruf",
+    "Sifaat",
+    "Rules of Noon & Meem Sakinah",
+    "Madd"
+  ],
+  "lessons": [],
+  "youtubeUrl": "https://www.youtube.com/playlist?list=PLnNLPjz_DxEXwVgYebR98XTXTwjfjNtS_"
+}

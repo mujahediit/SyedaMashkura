@@ -1,0 +1,97 @@
+{
+  "name": "Dr. Syeda Mashkura Hasaniya",
+  "honorificSubtitle": "Scholar · Educator · Researcher",
+  "location": "Hyderabad, India",
+  "heroHeading": "Scholarship, Knowledge & the Art of Learning",
+  "heroSubtitle": "Exploring Arabic language, literature, Islamic thought and education through research, teaching and scholarly engagement.",
+  "heroImage": "images/hero-academic-desk.jpg",
+  "heroImageAlt": "Classical forest-green and navy leather-bound books resting beside an open Arabic manuscript on a sunlit academic library desk",
+  "shortBio": "Dr. Syeda Mashkura Hasaniya is a Hyderabad-based PhD scholar in Arabic, Islamic educator, translator, and speaker. Her scholarly work bridges classical Arabic literature—including Andalusian ascetic poetry (Zuhdiyyat)—with published Urdu translations of classical Islamic texts and accessible instruction in Quranic exegesis (Tafseer), Tajweed, Islamic creed (Aqaid), Hadith, and classical spirituality (Tasawwuf).",
+  "fullBiography": [
+    "Dr. Syeda Mashkura Hasaniya is a researcher, translator, and Islamic educator based in Hyderabad, India.",
+    "She earned her Doctor of Philosophy (PhD) in Arabic from Maulana Azad National Urdu University (MANUU), Hyderabad, in 2023 under the supervision of Dr. Sameena Kausar in the Department of Arabic (School of Languages, Linguistics & Indology). Her doctoral dissertation examined ascetic poetry (Zuhdiyyat) in Islamic Spain (Al-Andalus) and its prominent poets through a descriptive and analytical lens. She has also served as Assistant Professor in the Department of Arabic at The English and Foreign Languages University (EFLU), Hyderabad.",
+    "Alongside her academic research in Arabic language and literature—including her published Arabic essay \"إِنهُ القلم\" (It's the Pen)—she has researched, referenced (Takhrij), and translated classical Arabic treatises by Imam al-Qushayri, Imam Shihab al-Din al-Suhrawardi, Imam 'Ali al-Muttaqi al-Burhanpuri, and Allama Abul Hasan al-Sindhi into lucid Urdu, published by Dar Khazain-ul-Irfan, Hyderabad. Through her official YouTube channel and structured online courses, she teaches Tafseer-ul-Qur'an, Tajweed, Ilm-ul-Aqaid, Hadith, and classical Islamic spirituality."
+  ],
+  "academicHighlights": [
+    {
+      "label": "PhD in Arabic",
+      "detail": "MANUU, Hyderabad (2023)",
+      "icon": "grad"
+    },
+    {
+      "label": "Arabic Studies & Translation",
+      "detail": "Former Asst. Professor, EFLU · Published Translator",
+      "icon": "book"
+    },
+    {
+      "label": "Islamic Education & Lectures",
+      "detail": "Tafseer, Aqaid, Tajweed & Tasawwuf",
+      "icon": "feather"
+    }
+  ],
+  "researchInterests": [
+    "Classical Arabic Literature & Andalusian Poetry (Al-Andalus)",
+    "Arabic Ascetic Poetry (Zuhdiyyat) and Its Literary Figures",
+    "Arabic Language, Rhetoric, and Classical Textual Translation",
+    "Quranic Exegesis (Tafseer) and Science of Recitation (Tajweed)",
+    "Classical Islamic Creed (Ilm-ul-Aqaid / Ahl-e-Sunnat Theology)",
+    "Hadith Studies and Forty-Hadith (Arba'een) Compilations",
+    "Classical Islamic Spirituality (Tasawwuf) and Sufi Terminology"
+  ],
+  "qualifications": [
+    {
+      "degree": "Doctor of Philosophy (PhD) in Arabic",
+      "institution": "Maulana Azad National Urdu University (MANUU), Hyderabad",
+      "year": "2023",
+      "details": "Department of Arabic, School of Languages, Linguistics & Indology. Thesis: \"The Ascetic Poetry in Spain and Its Prominent Poets: A Descriptive and Analytical Study\". Supervised by Dr. Sameena Kausar, Assistant Professor."
+    },
+    {
+      "degree": "Academic Teaching Experience",
+      "institution": "The English and Foreign Languages University (EFLU), Hyderabad",
+      "year": "Department of Arabic",
+      "details": "Served as Assistant Professor in the Department of Arabic, teaching Arabic language, literature, and classical textual studies."
+    }
+  ],
+  "youtubeChannelUrl": "https://www.youtube.com/@drsyedamashkurahasaniya",
+  "youtubePlaylistsUrl": "https://www.youtube.com/@drsyedamashkurahasaniya/playlists",
+  "youtubeShortsUrl": "https://www.youtube.com/@drsyedamashkurahasaniya/shorts",
+  "youtubeMusicUrl": "https://music.youtube.com/@drsyedamashkurahasaniya",
+  "socialLinks": [
+    {
+      "label": "YouTube",
+      "handle": "@drsyedamashkurahasaniya",
+      "url": "https://www.youtube.com/@drsyedamashkurahasaniya"
+    },
+    {
+      "label": "YouTube Music",
+      "handle": "@drsyedamashkurahasaniya",
+      "url": "https://music.youtube.com/@drsyedamashkurahasaniya"
+    },
+    {
+      "label": "Telegram",
+      "handle": "t.me/drsyedamashkura",
+      "url": "https://t.me/drsyedamashkura"
+    },
+    {
+      "label": "WhatsApp Channel",
+      "handle": "Official Channel",
+      "url": "https://whatsapp.com/channel/0029VaQYNr7IiRomtcEIi33b"
+    },
+    {
+      "label": "Instagram",
+      "handle": "@drmashkurasyeda",
+      "url": "https://www.instagram.com/drmashkurasyeda"
+    },
+    {
+      "label": "Facebook",
+      "handle": "drsyedamashkura1992",
+      "url": "https://www.facebook.com/drsyedamashkura1992"
+    }
+  ],
+  "heroEyebrow": "Hyderabad, India · Academic & Islamic Learning",
+  "heroImageCaption": "Classical Arabic studies, manuscript scholarship, and Islamic education — Dr. Syeda Mashkura Hasaniya",
+  "profilePhoto": "",
+  "profilePhotoAlt": "Dr. Syeda Mashkura Hasaniya",
+  "publicLecturesHeading": "Public Lectures & Digital Scholarship",
+  "publicLecturesBody": "Dr. Syeda Mashkura Hasaniya maintains an active public educational archive on YouTube and YouTube Music, presenting structured lecture series on Quranic Tafseer, Tajweed, Ilm-ul-Aqaid, Hadith (including Arba'een e Abul Mahasin Qawuqji), and guided readings of classical spiritual works."
+}

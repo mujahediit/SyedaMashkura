@@ -1,0 +1,18 @@
+{
+  "id": "book-tibb-nabawi",
+  "order": 3,
+  "draft": false,
+  "title": "طبِ نبوی — Tibb-e-Nabawi",
+  "originalTitle": "طبِ نبوی",
+  "englishTitle": "Prophetic Medicine (Al-Tibb al-Tamm)",
+  "author": "Imam 'Ala al-Din 'Ali ibn Husam al-Din al-Muttaqi al-Burhanpuri (885–975 AH)",
+  "translator": "Dr. Syeda Mashkura Hasaniya (Research, Takhrij & Urdu Translation)",
+  "language": "Urdu (from Arabic)",
+  "bookCategory": "Books Translated",
+  "publicationDetails": "Dar Khazain-ul-Irfan, Hyderabad Deccan",
+  "description": "First lucid Urdu translation with research and referencing of Imam 'Ali al-Muttaqi's treatise \"Al-Tibb al-Tamm li-Jami' al-Asqam\", gathering sixty prophetic traditions on spiritual and physical healing.",
+  "image": "images/books/book-3-tibb-nabawi.jpg",
+  "coverTheme": "forest",
+  "scriptDirection": "ltr",
+  "purchaseUrl": ""
+}

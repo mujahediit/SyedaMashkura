@@ -1,0 +1,18 @@
+{
+  "id": "book-arbaeen-sindhi",
+  "order": 2,
+  "draft": false,
+  "title": "اربعیناتِ ابو الحسن سندھی — Arba'eenat-e-Abul Hasan Sindhi",
+  "originalTitle": "اربعیناتِ ابو الحسن سندھی",
+  "englishTitle": "Forty-Hadith Collections of Abul Hasan Sindhi",
+  "author": "Allama Abul Hasan ibn Muhammad Sadiq Hanafi Sindhi al-Saghir (1125–1187 AH)",
+  "translator": "Dr. Syeda Mashkura Hasaniya (Urdu Translation & Takhrij)",
+  "language": "Urdu (from Arabic)",
+  "bookCategory": "Books Translated",
+  "publicationDetails": "Dar Khazain-ul-Irfan, Hyderabad Deccan",
+  "description": "First Urdu translation and Hadith referencing of \"Al-Nafahat al-Unsiyyah fi al-Ahadith al-Qudsiyyah\" and \"Al-Hukm al-Mubin fi al-Kalim al-Arba'in\" by Allama Abul Hasan al-Sindhi.",
+  "image": "images/books/book-2-arbaeen-sindhi.jpg",
+  "coverTheme": "forest",
+  "scriptDirection": "ltr",
+  "purchaseUrl": ""
+}

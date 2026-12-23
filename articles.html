@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Articles &amp; Essays | Dr. Syeda Mashkura Hasaniya</title>
+    <meta name="description" content="Academic articles, Arabic and Urdu literary essays, and scholarly reflections by Dr. Syeda Mashkura Hasaniya." />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-page="articles">
+    <div id="site-header-slot"></div>
+
+    <main id="main-content">
+      <section class="page-banner">
+        <div class="container">
+          <span class="page-eyebrow">Essays &amp; Reflections</span>
+          <h1>Articles &amp; Essays</h1>
+          <p>
+            Scholarly essays, Arabic and Islamic studies reflections, and published articles by Dr. Syeda Mashkura Hasaniya.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="filter-bar" role="region" aria-label="Filter and search articles">
+            <div class="filter-top-row">
+              <div class="search-input-wrap">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <label for="article-search" class="sr-only">Search articles</label>
+                <input id="article-search" type="search" class="input-field" placeholder="Search articles by title, topic, or keyword..." />
+              </div>
+
+              <button type="button" id="article-clear-btn" class="btn btn-outline btn-sm hidden">
+                Clear Filters
+              </button>
+            </div>
+
+            <div class="chip-row" id="article-category-chips" role="group" aria-label="Filter by category"></div>
+          </div>
+
+          <div id="article-results-count" style="font-size:0.86rem;color:var(--color-text-muted);margin-bottom:1.25rem;" aria-live="polite"></div>
+          <div id="articles-grid" class="grid-articles"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-slot"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/pages.js"></script>
+  </body>
+</html>

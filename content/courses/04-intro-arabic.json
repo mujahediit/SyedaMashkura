@@ -1,0 +1,25 @@
+{
+  "id": "course-intro-arabic",
+  "order": 4,
+  "draft": false,
+  "title": "Introduction to Arabic Language",
+  "subject": "Arabic Language",
+  "description": "A structured foundational programme designed for learners beginning their journey into Modern Standard and Classical Arabic reading, vocabulary, and comprehension.",
+  "thumbnail": "",
+  "duration": "Foundational Level",
+  "language": "Urdu / English / Arabic",
+  "format": "Structured Study Programme (Enquire for Schedule)",
+  "learningOutcomes": [
+    "Read vocalised Arabic prose and Islamic texts with accuracy and confidence.",
+    "Build a core academic, literary, and Quranic vocabulary.",
+    "Construct clear nominal and verbal sentences in standard Arabic."
+  ],
+  "topicsCovered": [
+    "Arabic Phonetics & Script",
+    "Core Vocabulary",
+    "Sentence Construction",
+    "Reading Comprehension"
+  ],
+  "lessons": [],
+  "youtubeUrl": ""
+}

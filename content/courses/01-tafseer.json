@@ -1,0 +1,24 @@
+{
+  "id": "course-tafseer",
+  "order": 1,
+  "draft": false,
+  "title": "TAFSEER UL QUR'AN COURSE",
+  "subject": "Quranic Exegesis (Tafseer)",
+  "description": "Structured Quranic exegesis series guiding learners through word-by-word translation, context of revelation, and scholarly reflections on selected Surahs.",
+  "thumbnail": "",
+  "duration": "18 episodes",
+  "language": "Urdu / Arabic",
+  "format": "Online Video & Podcast Series (YouTube)",
+  "learningOutcomes": [
+    "Understand verse-by-verse meaning and classical Sunni exegesis.",
+    "Appreciate linguistic and thematic coherence across Quranic passages.",
+    "Apply Quranic guidance to everyday ethical and spiritual life."
+  ],
+  "topicsCovered": [
+    "Quranic Translation",
+    "Context of Revelation",
+    "Surah-by-Surah Commentary"
+  ],
+  "lessons": [],
+  "youtubeUrl": "https://www.youtube.com/playlist?list=PLnNLPjz_DxEWSSW6FQKdls72pbJrmt7aG"
+}
