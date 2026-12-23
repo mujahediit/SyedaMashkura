@@ -109,7 +109,7 @@ collections:
     format: json
     create: true
     slug: "{{slug}}"
-    summary: "{{title}} ({{category}}) — {{#if draft}}[DRAFT]{{else}}Published{{/if}}"
+    summary: "{{draft | ternary('[DRAFT] ', '')}}{{title}} ({{category}})"
     sortable_fields: ["order", "title", "category", "videoCount"]
     fields:
       - { label: "Save as Draft (hide from live site)", name: draft, widget: boolean, default: false }
@@ -143,7 +143,7 @@ collections:
     format: json
     create: true
     slug: "{{slug}}"
-    summary: "{{title}} — {{#if draft}}[DRAFT]{{else}}Published{{/if}}"
+    summary: "{{draft | ternary('[DRAFT] ', '')}}{{title}}"
     sortable_fields: ["order", "title", "category"]
     fields:
       - { label: "Save as Draft (hide from live site)", name: draft, widget: boolean, default: false }
@@ -173,7 +173,7 @@ collections:
     format: json
     create: true
     slug: "{{slug}}"
-    summary: "{{title}} ({{subject}}) — {{#if draft}}[DRAFT]{{else}}Published{{/if}}"
+    summary: "{{draft | ternary('[DRAFT] ', '')}}{{title}} ({{subject}})"
     sortable_fields: ["order", "title", "subject"]
     fields:
       - { label: "Save as Draft (hide from live site)", name: draft, widget: boolean, default: false }
@@ -215,7 +215,7 @@ collections:
     format: frontmatter
     create: true
     slug: "{{slug}}"
-    summary: "{{title}} ({{date}}) — {{#if draft}}[DRAFT]{{else}}Published{{/if}}"
+    summary: "{{draft | ternary('[DRAFT] ', '')}}{{title}} ({{date}})"
     sortable_fields: ["date", "title"]
     fields:
       - { label: "Save as Draft (hide from live site)", name: draft, widget: boolean, default: false }
@@ -243,7 +243,7 @@ collections:
     format: json
     create: true
     slug: "{{slug}}"
-    summary: "{{title}} ({{bookCategory}}) — {{#if draft}}[DRAFT]{{else}}Published{{/if}}"
+    summary: "{{draft | ternary('[DRAFT] ', '')}}{{title}} ({{bookCategory}})"
     sortable_fields: ["order", "title", "bookCategory"]
     fields:
       - { label: "Save as Draft (hide from live site)", name: draft, widget: boolean, default: false }
@@ -289,7 +289,7 @@ collections:
     format: json
     create: true
     slug: "{{slug}}"
-    summary: "{{title}} ({{year}}) — {{#if draft}}[DRAFT]{{else}}Published{{/if}}"
+    summary: "{{draft | ternary('[DRAFT] ', '')}}{{title}} ({{year}})"
     sortable_fields: ["order", "year", "title"]
     fields:
       - { label: "Save as Draft (hide from live site)", name: draft, widget: boolean, default: false }
@@ -316,7 +316,7 @@ collections:
     format: json
     create: true
     slug: "{{slug}}"
-    summary: "{{caption}} ({{category}}) — {{#if draft}}[DRAFT]{{else}}Published{{/if}}"
+    summary: "{{draft | ternary('[DRAFT] ', '')}}{{caption}} ({{category}})"
     sortable_fields: ["order", "date", "category"]
     fields:
       - { label: "Save as Draft (hide from live site)", name: draft, widget: boolean, default: false }
